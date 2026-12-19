@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptPulse — AI Token Monitoring</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div><strong>Prompt<span>Pulse</span></strong><small>AI Token Monitoring</small></div>
+    </div>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
+      <a class="nav-link" href="#engineers"><span>♙</span> Ingénieurs</a>
+      <a class="nav-link" href="#assistant"><span>✧</span> Assistant IA</a>
+      <a class="nav-link" href="#quota"><span>◷</span> Suivi des quotas</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><i></i><div><b>PromptPulse actif</b><small>Ollama · MCP · MySQL</small></div></div>
+      <div class="sidebar-note">Gardez un œil sur vos usages IA, en toute simplicité.</div>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div><span class="eyebrow">ESPACE DE MONITORING</span><h1>Bonjour, Admin <span>✦</span></h1><p>Suivez l’utilisation des tokens de votre équipe.</p></div>
+      <button class="btn btn-light" id="refreshBtn">↻ Actualiser</button>
+    </header>
+
+    <div id="notice" class="notice hidden"></div>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-icon purple">♙</div><div><small>Ingénieurs actifs</small><strong id="activeCount">—</strong><span>Équipe PromptPulse</span></div></article>
+      <article class="stat-card"><div class="stat-icon green">▤</div><div><small>Tokens consommés</small><strong id="consumedTotal">—</strong><span>Somme des quotas consultés</span></div></article>
+      <article class="stat-card"><div class="stat-icon blue">◔</div><div><small>Utilisation moyenne</small><strong id="averageUsage">—</strong><span>Pourcentage des quotas</span></div></article>
+      <article class="stat-card"><div class="stat-icon orange">✦</div><div><small>Tokens restants</small><strong id="remainingTotal">—</strong><span>Quotas disponibles</span></div></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="left-column">
+        <section class="panel" id="engineers">
+          <div class="panel-head"><div><span class="section-icon">♙</span><h2>Liste des ingénieurs</h2></div><span class="subtle" id="engineerCount">Chargement…</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Ingénieur</th><th>Équipe</th><th>Quota mensuel</th><th>Statut</th><th></th></tr></thead><tbody id="engineerRows"><tr><td colspan="5" class="empty">Chargement des ingénieurs…</td></tr></tbody></table></div>
+        </section>
+
+        <section class="panel" id="quota">
+          <div class="panel-head"><div><span class="section-icon">◔</span><h2>Détails du quota</h2></div><select id="engineerSelect" aria-label="Choisir un ingénieur"><option>Choisir un ingénieur</option></select></div>
+          <div id="quotaContent" class="quota-empty">Sélectionnez un ingénieur pour consulter son quota.</div>
+        </section>
+        <div class="tip-card"><div class="tip-symbol">✧</div><div><b>Astuce PromptPulse</b><p>Posez une question à l’assistant pour obtenir les informations de consommation depuis la base de données via MCP.</p></div></div>
+      </div>
+
+      <section class="panel chat-panel" id="assistant">
+        <div class="panel-head chat-head"><div><span class="section-icon">✧</span><h2>Assistant IA</h2></div><span class="online"><i></i> Ollama + MCP</span></div>
+        <div class="chat-intro"><div class="bot-avatar">✦</div><div><b>PromptPulse Assistant</b><p>Bonjour ! Je peux vous aider à comprendre la consommation des tokens et les quotas de vos ingénieurs.</p></div></div>
+        <div class="suggestions">
+          <button class="suggestion" data-question="How many tokens has Nour Ben Salem used this month?">Consommation de Nour Ben Salem</button>
+          <button class="suggestion" data-question="Which engineers are close to their monthly quota?">Qui approche de son quota ?</button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message assistant"><div class="message-avatar">✦</div><div class="bubble">Posez votre question ci-dessous. Je répondrai à partir des données disponibles et des outils MCP connectés.</div></div>
+        </div>
+        <div class="chat-status" id="chatStatus">Assistant prêt · Mémoire de conversation activée</div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="questionInput" rows="1" placeholder="Posez votre question…" required></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Envoyer la question">➤</button>
+        </form>
+        <div class="chat-foot"><span>↗ Réponses IA</span><span>◷ Conversation mémorisée</span><span>▤ MCP / MySQL</span></div>
+      </section>
+    </section>
+    <footer>PromptPulse <span>·</span> Smart AI Token Monitoring <span class="footer-right">Ollama + MCP · Spring Boot</span></footer>
+  </main>
+</body>
+</html>

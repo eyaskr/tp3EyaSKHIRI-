@@ -1,0 +1,3 @@
+### Test Streaming SSE
+GET http://localhost:8080/api/ai/stream?question=Bonjour%20PromptPulse&conversationId=conv-001
+Accept: text/event-stream
